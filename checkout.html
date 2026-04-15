@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | Ward ورد Botanical Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#9e0027",
+        "primary-container": "#c41e3a",
+        "secondary": "#755a32",
+        "surface": "#fbf9f4",
+        "surface-container": "#efeee9",
+        "surface-container-low": "#f5f3ee",
+        "surface-container-lowest": "#ffffff",
+        "on-surface": "#1b1c19",
+        "background": "#fbf9f4",
+        "outline": "#8f6f6f",
+        "outline-variant": "#e3bebd"
+      },
+      borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px", full: "9999px" },
+      fontFamily: { headline: ["EB Garamond", "serif"], body: ["Inter", "sans-serif"], label: ["Inter", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+.liquid-glass { background: rgba(251,249,244,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.gold-trace { border: 0.5px solid rgba(184,151,106,0.4); }
+input, select, textarea {
+  border: none !important;
+  border-bottom: 1px solid #8f6f6f !important;
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-radius: 0 !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-bottom: 1px solid #9e0027 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.corner-bracket-tl { position:absolute; top:0; left:0; width:12px; height:12px; border-top:0.5px solid #B8976A; border-left:0.5px solid #B8976A; }
+.corner-bracket-br { position:absolute; bottom:0; right:0; width:12px; height:12px; border-bottom:0.5px solid #B8976A; border-right:0.5px solid #B8976A; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+<!-- Nav -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 h-24 liquid-glass transition-all duration-300">
+  <a href="index.html" class="text-3xl font-headline italic text-[#9e0027] no-underline">Ward ورد</a>
+  <div class="flex items-center gap-8">
+    <div class="hidden md:flex gap-8 text-stone-600 text-sm">
+      <a href="index.html" class="hover:text-[#9e0027] transition-colors">Home</a>
+      <a href="shop.html" class="hover:text-[#9e0027] transition-colors">Shop</a>
+      <a href="product.html" class="hover:text-[#9e0027] transition-colors">Featured</a>
+    </div>
+    <button onclick="openCart()" class="relative p-2 text-stone-600 hover:text-[#9e0027] transition-all duration-200">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      <span id="cart-count" class="absolute -top-1 -right-1 bg-[#C41E3A] text-white text-[10px] w-4 h-4 rounded-full hidden items-center justify-center">0</span>
+    </button>
+    <button id="mobile-menu-toggle" class="md:hidden material-symbols-outlined text-stone-600">menu</button>
+  </div>
+</nav>
+
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+
+  <!-- Page Title -->
+  <div class="mb-14 space-y-5">
+    <h1 class="text-5xl md:text-6xl font-headline italic text-on-surface">Checkout / <span class="font-normal">الدفع</span></h1>
+    <div class="flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-stone-400">
+      <div class="flex items-center gap-2 text-[#C41E3A] font-medium">
+        <span class="w-2 h-2 bg-[#C41E3A] rounded-full"></span>
+        <span>Details</span>
+      </div>
+      <div class="h-px w-10 bg-stone-200"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 bg-stone-300 rounded-full"></span>
+        <span>Review</span>
+      </div>
+      <div class="h-px w-10 bg-stone-200"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 bg-stone-300 rounded-full"></span>
+        <span>Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+    <!-- Left: Forms -->
+    <div class="lg:col-span-7 space-y-16">
+
+      <!-- Recipient Details -->
+      <section class="space-y-8">
+        <h2 class="text-3xl font-headline italic border-b gold-trace pb-4">Recipient Details</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Recipient Name</label>
+            <input class="py-2" placeholder="Who are these for?" type="text"/>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Phone</label>
+            <div class="flex items-center">
+              <span class="text-stone-400 mr-2 text-sm">+962</span>
+              <input class="w-full py-2" placeholder="7X XXX XXXX" type="tel"/>
+            </div>
+          </div>
+          <div class="md:col-span-2 flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Street &amp; Building</label>
+            <input class="py-2" placeholder="Building name, apartment or house number" type="text"/>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">City</label>
+            <select class="py-2">
+              <option>Amman</option>
+              <option>Irbid</option>
+              <option>Aqaba</option>
+              <option>Zarqa</option>
+            </select>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Delivery Date</label>
+            <input class="py-2" type="date"/>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <label class="text-[10px] uppercase tracking-widest text-stone-500 block">Preferred Time Slot</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button class="border gold-trace py-4 text-xs uppercase tracking-widest hover:bg-surface-container-low transition-colors">Morning (9AM–12PM)</button>
+            <button class="border gold-trace py-4 text-xs uppercase tracking-widest bg-[#9e0027] text-white">Afternoon (1PM–5PM)</button>
+            <button class="border gold-trace py-4 text-xs uppercase tracking-widest hover:bg-surface-container-low transition-colors">Evening (6PM–9PM)</button>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Gift Card Message</label>
+          <textarea class="py-2" placeholder="Write a handwritten note..." rows="4"></textarea>
+        </div>
+      </section>
+
+      <!-- Your Details -->
+      <section class="space-y-8">
+        <h2 class="text-3xl font-headline italic border-b gold-trace pb-4">Your Details</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">First Name</label>
+            <input class="py-2" placeholder="Your name" type="text"/>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Last Name</label>
+            <input class="py-2" placeholder="Your surname" type="text"/>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Email Address</label>
+            <input class="py-2" placeholder="for order updates" type="email"/>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[10px] uppercase tracking-widest text-stone-500 mb-1">Phone</label>
+            <input class="py-2" placeholder="+962..." type="tel"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment -->
+      <section class="space-y-8">
+        <h2 class="text-3xl font-headline italic border-b gold-trace pb-4">Payment Method</h2>
+        <div class="space-y-4">
+          <label class="flex items-center justify-between p-6 bg-white border gold-trace hover:border-[#9e0027] cursor-pointer transition-all">
+            <div class="flex items-center gap-4">
+              <input checked class="w-4 h-4 text-[#9e0027]" name="payment" type="radio"/>
+              <div>
+                <span class="block text-sm font-medium tracking-wide uppercase">Credit / Debit Card</span>
+                <span class="text-[10px] text-stone-400 uppercase">Visa, Mastercard, AMEX</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-stone-400">credit_card</span>
+          </label>
+          <label class="flex items-center justify-between p-6 bg-white border gold-trace hover:border-[#9e0027] cursor-pointer transition-all">
+            <div class="flex items-center gap-4">
+              <input class="w-4 h-4 text-[#9e0027]" name="payment" type="radio"/>
+              <div>
+                <span class="block text-sm font-medium tracking-wide uppercase">CliQ Instant Transfer</span>
+                <span class="text-[10px] text-stone-400 uppercase">Direct pay via Jordan Banking App</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-stone-400">account_balance</span>
+          </label>
+          <label class="flex items-center justify-between p-6 bg-white border gold-trace hover:border-[#9e0027] cursor-pointer transition-all">
+            <div class="flex items-center gap-4">
+              <input class="w-4 h-4 text-[#9e0027]" name="payment" type="radio"/>
+              <div>
+                <span class="block text-sm font-medium tracking-wide uppercase">Cash on Delivery</span>
+                <span class="text-[10px] text-stone-400 uppercase">Pay upon arrival (Amman only)</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-stone-400">payments</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="pt-4">
+        <button class="w-full bg-[#9e0027] text-white py-6 text-sm font-medium tracking-[0.2em] uppercase hover:bg-[#C41E3A] active:scale-95 transition-all duration-200">
+          Confirm Order
+        </button>
+        <p class="mt-5 text-center text-[10px] text-stone-400 uppercase tracking-widest flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-sm">lock</span>
+          Your information is encrypted and securely processed
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Order Summary (Sticky) -->
+    <div class="lg:col-span-5 lg:sticky lg:top-32">
+      <div class="bg-surface-container-low p-8 md:p-10 space-y-8 relative overflow-hidden">
+        <div class="corner-bracket-tl"></div>
+        <div class="corner-bracket-br"></div>
+        <h2 class="text-3xl font-headline italic">Order Summary</h2>
+        <div class="space-y-6" id="checkout-items">
+          <!-- Item -->
+          <div class="flex items-start gap-5">
+            <div class="w-20 h-28 flex-shrink-0">
+              <img class="w-full h-full object-cover" alt="Rose Reverie" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANR9SOVhyXn2gNGUMbZloSSUGaGemcfnHH0sNtob4prNMdhlJ4FqMcTpvB-SxZ2rv7QFmZDxGa6qqlRHz-cbXeBzxE2WUxKw3ys_15DAyfDaKlmAVGYiVD-74lf05uOLDEe5FNnibOtYKPHJjzKnL4xe4WpqnOOv4Vj1GGaP7uL_kltGq-LSNp6YbfZRh4FSUB5OnDt2PRooeYdQwe3x2LWjadYdsHFB88la57EY5enDdzmz3NSRJaD5WPk97OoyY-__VKjwmWvKY"/>
+            </div>
+            <div class="flex-grow flex justify-between">
+              <div>
+                <h4 class="text-sm font-medium tracking-wide uppercase">Rose Reverie</h4>
+                <p class="text-xs text-stone-500 mt-1 italic">Jordanian Red Roses (12)</p>
+              </div>
+              <span class="text-sm font-semibold">35.00 JD</span>
+            </div>
+          </div>
+        </div>
+        <!-- Totals -->
+        <div class="space-y-3 pt-6 border-t gold-trace">
+          <div class="flex justify-between text-xs uppercase tracking-widest text-stone-500">
+            <span>Subtotal</span><span>35.00 JD</span>
+          </div>
+          <div class="flex justify-between text-xs uppercase tracking-widest text-stone-500">
+            <span>Delivery</span><span class="text-[#755a32] font-medium">FREE</span>
+          </div>
+        </div>
+        <!-- Promo -->
+        <div class="flex gap-2 pt-1">
+          <input class="w-full text-xs" placeholder="Promo Code" type="text"/>
+          <button class="px-5 py-2 border gold-trace text-[10px] uppercase tracking-widest hover:bg-white transition-colors flex-shrink-0">Apply</button>
+        </div>
+        <!-- Total -->
+        <div class="flex justify-between items-end pt-8 border-t gold-trace">
+          <span class="text-xs uppercase tracking-[0.2em] font-semibold">Total Amount</span>
+          <span class="text-3xl font-headline text-[#755a32]">35.00 JD</span>
+        </div>
+        <!-- Trust -->
+        <div class="bg-white/50 p-5 space-y-3 mt-2">
+          <div class="flex items-center gap-3 text-stone-400">
+            <span class="material-symbols-outlined text-lg">verified</span>
+            <span class="text-[10px] uppercase tracking-widest">Handcrafted in Amman</span>
+          </div>
+          <div class="flex items-center gap-3 text-stone-400">
+            <span class="material-symbols-outlined text-lg">eco</span>
+            <span class="text-[10px] uppercase tracking-widest">Ethically Sourced Blooms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-stone-900 text-stone-500 py-16 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
+    <div class="space-y-4">
+      <a href="index.html" class="text-2xl font-headline italic text-white block no-underline">Ward ورد</a>
+      <p class="text-[10px] uppercase tracking-[0.2em] leading-relaxed max-w-xs">Jordanian Luxury Flower Shop.<br/>Digital Botanical Atelier.</p>
+    </div>
+    <div class="flex flex-wrap gap-x-10 gap-y-4">
+      <a href="index.html" class="text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">Home</a>
+      <a href="shop.html" class="text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">Shop</a>
+      <a href="#" class="text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">Privacy Policy</a>
+      <a href="#" class="text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">Shipping &amp; Returns</a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-stone-800 text-center text-[10px] uppercase tracking-[0.2em]">
+    <span>© 2024 Ward ورد Botanical Atelier. Amman, Jordan.</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

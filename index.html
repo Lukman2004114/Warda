@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ward ورد | Jordanian Luxury Flower Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      "primary": "#9e0027", "primary-container": "#c41e3a",
+      "secondary": "#755a32", "background": "#fbf9f4",
+      "surface": "#fbf9f4", "surface-container": "#efeee9",
+      "surface-container-low": "#f5f3ee",
+      "on-surface": "#1b1c19", "tertiary": "#5d3f7e"
+    },
+    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+    fontFamily: { "headline": ["EB Garamond","serif"], "body": ["Inter","sans-serif"] }
+  }}
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #fbf9f4; }
+.font-serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+.marquee { white-space: nowrap; overflow: hidden; }
+.marquee-content { display: inline-block; animation: marquee 30s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.corner-bracket-tl { border-top: 1px solid #B8976A; border-left: 1px solid #B8976A; width: 16px; height: 16px; }
+.corner-bracket-br { border-bottom: 1px solid #B8976A; border-right: 1px solid #B8976A; width: 16px; height: 16px; }
+</style>
+</head>
+<body class="text-on-surface overflow-x-hidden">
+
+<!-- NAVBAR -->
+<nav id="main-nav" class="bg-white/80 backdrop-blur-xl sticky top-0 z-50 flex justify-between items-center w-full px-8 py-4 border-b border-[#E8E0D0] transition-all">
+  <div class="flex items-center gap-8">
+    <a class="text-2xl font-serif-italic text-[#C41E3A] no-underline" href="index.html">Ward ورد</a>
+    <div class="hidden md:flex items-center gap-6 text-sm tracking-wide">
+      <a class="text-stone-600 hover:text-[#C41E3A] transition-colors no-underline" href="shop.html">Shop</a>
+      <a class="text-stone-600 hover:text-[#C41E3A] transition-colors no-underline" href="shop.html">Occasions</a>
+      <a class="text-stone-600 hover:text-[#C41E3A] transition-colors no-underline" href="#">About</a>
+      <a class="text-stone-600 hover:text-[#C41E3A] transition-colors no-underline" href="#">Contact</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-5 text-[#C41E3A]">
+    <button class="hover:opacity-70 transition-opacity"><span class="material-symbols-outlined">search</span></button>
+    <button class="hover:opacity-70 transition-opacity"><span class="material-symbols-outlined">favorite</span></button>
+    <div class="relative cursor-pointer">
+      <span class="material-symbols-outlined hover:opacity-70 transition-opacity">shopping_bag</span>
+      <span id="cart-count" class="absolute -top-1 -right-1 bg-[#C41E3A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-[92vh] flex flex-col md:flex-row">
+  <div class="w-full md:w-[55%] relative overflow-hidden" style="min-height:55vh">
+    <img alt="Luxury Jordanian Roses" class="w-full h-full object-cover absolute inset-0 transition-transform duration-1000 hover:scale-105"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj22qeNyXydO8KWKUn5ovSnou0qRuy0-rXVx1qos5ROxWnu41_BlfTkyzjyaPxak4tgO9EyBPxRkz4ypgEDAXUndGtlNCpBd7H71n9EzXEDizTvOqjhPDw6XHjSYm6njvh3d_aB5JqcnNQ9kCosAfGiOFFbWkpdZKNxlKzgawhRqPTxqQSRMBtOutkY9J37vnAtSmwrXDiMULJqZI2OkCh1UZvBqOHFbKVXWJWeozY3rUh4efCLoaIwuCaHIQFnJ5kUFS8Saj4Tc0"/>
+  </div>
+  <div class="w-full md:w-[45%] bg-[#FFFDF8] flex items-center justify-center p-12 md:p-20 relative">
+    <div class="max-w-md relative">
+      <div class="absolute -top-8 -left-8 corner-bracket-tl pointer-events-none"></div>
+      <div class="absolute -bottom-8 -right-8 corner-bracket-br pointer-events-none"></div>
+      <div class="absolute top-2 right-2 text-[10px] tracking-[0.3em] font-bold text-stone-400 uppercase">Amman, Jordan — Since 2018</div>
+      <h1 class="text-7xl md:text-8xl font-serif-italic text-[#C41E3A] mb-2 text-right" dir="rtl">بائعة الزهور</h1>
+      <p class="text-xl tracking-[0.2em] font-light text-[#B8976A] uppercase mb-4">Ward of Jordan</p>
+      <p class="text-stone-600 mb-6 leading-relaxed max-w-sm">Curating the finest florals from the rose valleys of Jordan — Black Iris, Petra roses, and Levantine blossoms.</p>
+      <p class="text-sm text-stone-400 mb-8 text-right" dir="rtl">نختار أجمل الزهور من وديان الورد الأردنية</p>
+      <div class="flex flex-col gap-4">
+        <a class="inline-block bg-[#C41E3A] text-white py-4 px-10 font-bold tracking-widest text-xs hover:bg-[#a9002b] transition-colors w-max no-underline" href="shop.html">SHOP COLLECTION</a>
+        <p class="text-xs tracking-widest text-[#B8976A] font-semibold flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">local_shipping</span>FREE DELIVERY IN AMMAN OVER 25 JD
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-[#C41E3A] py-3 marquee overflow-hidden">
+  <div class="marquee-content inline-flex items-center gap-10">
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Same-Day Delivery in Amman</span><span class="text-white/40">✦</span>
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Jordan's National Flower — The Black Iris</span><span class="text-white/40">✦</span>
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Freshly Sourced Daily</span><span class="text-white/40">✦</span>
+    <span class="text-white font-serif-italic text-sm">التوصيل في نفس اليوم في عمّان</span><span class="text-white/40">✦</span>
+    <span class="text-white font-serif-italic text-sm">زهرة السوسنة السوداء</span><span class="text-white/40">✦</span>
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Same-Day Delivery in Amman</span><span class="text-white/40">✦</span>
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Jordan's National Flower — The Black Iris</span><span class="text-white/40">✦</span>
+    <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Freshly Sourced Daily</span><span class="text-white/40">✦</span>
+    <span class="text-white font-serif-italic text-sm">التوصيل في نفس اليوم في عمّان</span><span class="text-white/40">✦</span>
+    <span class="text-white font-serif-italic text-sm">زهرة السوسنة السوداء</span><span class="text-white/40">✦</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="py-24 px-8 max-w-[1600px] mx-auto">
+  <div class="flex justify-between items-end mb-12">
+    <div>
+      <p class="text-stone-400 text-xs tracking-widest uppercase font-bold mb-2">Curated Selection</p>
+      <h2 class="text-5xl font-serif-italic text-stone-900">Our Collections / <span dir="rtl">مجموعاتنا</span></h2>
+    </div>
+    <a class="text-sm font-bold border-b border-stone-900 pb-1 hover:text-[#C41E3A] hover:border-[#C41E3A] transition-colors no-underline" href="shop.html">VIEW ALL</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style="height:600px">
+    <a href="shop.html" class="group relative overflow-hidden bg-surface-container block no-underline">
+      <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHZBO_MS9knqqsdZyAO-tGm5PVTN43MQN6B1q88jhV3uWGgzklKdjMTPqqsB6Uim-ROg0PnvhXgQIqyt3NUqLbeFu33Y2KD7_QNlyuAf88hEHVe26wfFsII48zgph0GxQmhbuF-vZsUTzLLqLSwdcA9cjqy7nyJhMjfsRjeAbj8o3yqSSZUV6crhPy_g3EsmXVsmYtEILW-YxlX-xMp40oopAzeFFaKCIthLCoNm7JRoKwKeDKnE3SPM7-QkbzaXwz_jZS0HtCZSU" alt="Roses"/>
+      <div class="absolute inset-0 bg-[#C41E3A]/0 group-hover:bg-[#C41E3A]/80 transition-all duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+        <span class="text-white text-2xl font-serif-italic mb-1">Roses / الورود</span>
+        <span class="text-white/80 text-xs tracking-widest uppercase">Explore</span>
+      </div>
+      <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity"><h4 class="text-white text-xl font-serif-italic drop-shadow-md">Roses / الورود</h4></div>
+    </a>
+    <a href="shop.html" class="group relative overflow-hidden bg-surface-container block no-underline">
+      <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6jAv1tMwuXTn_6lzPs9eEIjxaaa-U9l97XHZ6lFp6oKAO2io7zCn8T0Wg3dAKn1fMbu2BPuc0RoeBZsS85m-oQXZnAwdaLIsbmOJnExP20TCuz_TPtaErgbp1BBbFVBSYn6rxv7CkYCYz1PHVGkKrnr8QYggBBPbJ2uu7MVchyigInhyYjjclBfsuP-4It_rdLvH_TfyQZFSWCm-P8NEmBsR1icHyxcHf9rIM62IUNd62s9NQHMMVLHkCCEC4uyXIqxkrU9IoA1c" alt="Black Iris"/>
+      <div class="absolute inset-0 bg-[#C41E3A]/0 group-hover:bg-[#C41E3A]/80 transition-all duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+        <span class="text-white text-2xl font-serif-italic mb-1">Black Iris / السوسنة</span>
+        <span class="text-white/80 text-xs tracking-widest uppercase">Explore</span>
+      </div>
+      <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity"><h4 class="text-white text-xl font-serif-italic drop-shadow-md">Black Iris / السوسنة</h4></div>
+    </a>
+    <a href="shop.html" class="group relative overflow-hidden bg-surface-container block no-underline">
+      <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvDFv2n9-F_wx5byXv7j15mwRR1K6rOPNMhL5qm9Jvli9jv2pDuRUKBn__vVcd5H3GzQH_kCAc-7w2nt9xj9ZdbTtfeJ98GSWEgXUcc0eFwdJrlxMLDuwF58PfWYBUuFDiZ2I4Mv3QFqSPHYbSRVwjY5XRnoDe84atrBTtpqLCJlK6Ag9rl-k7aY9xvsTG79i707uIz9M4uXaZNRGP5LRyivDqegZRDJd5t-1LN-mY4VGcKxBYaLBLDMOtgm0iu7CZWG7DU74to9g" alt="Orchids"/>
+      <div class="absolute inset-0 bg-[#C41E3A]/0 group-hover:bg-[#C41E3A]/80 transition-all duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+        <span class="text-white text-2xl font-serif-italic mb-1">Orchids / الأوركيد</span>
+        <span class="text-white/80 text-xs tracking-widest uppercase">Explore</span>
+      </div>
+      <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity"><h4 class="text-white text-xl font-serif-italic drop-shadow-md">Orchids / الأوركيد</h4></div>
+    </a>
+    <a href="shop.html" class="group relative overflow-hidden bg-surface-container block no-underline">
+      <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO_meihcnpHPOf01j2V9dtY9gkmSOBQK_uHY7fFtyauFRlsWJ2iQ99lfFDqBBSG6fwTtdbEypier8-DI7pddUHWWItVqKi7JHCJvL0w_7c1cE__KHE14_NMUG-jlMYaM7uAcwhaOOuj0ccbvl7Vv1AsleC-I6gr8E7vK8Hg_HVzbvyEDTNyv4BetukqkF5MgezhWoz7pLLFlzAWepGWJ-Q5aw6YP96WO4CqQ9dRxY5MGmofoB7jzorYWwA_gG4w_C-894gtYvyh20" alt="Seasonal"/>
+      <div class="absolute inset-0 bg-[#C41E3A]/0 group-hover:bg-[#C41E3A]/80 transition-all duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+        <span class="text-white text-2xl font-serif-italic mb-1">Seasonal / الموسمي</span>
+        <span class="text-white/80 text-xs tracking-widest uppercase">Explore</span>
+      </div>
+      <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity"><h4 class="text-white text-xl font-serif-italic drop-shadow-md">Seasonal / الموسمي</h4></div>
+    </a>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="py-24 bg-surface-container-low px-8">
+  <div class="max-w-[1600px] mx-auto">
+    <div class="flex justify-between items-end mb-16">
+      <div>
+        <h2 class="text-5xl font-serif-italic text-[#C41E3A] mb-2">The Bestsellers</h2>
+        <p class="text-stone-400 tracking-widest uppercase text-[10px]">Amman's Preferred Arrangements</p>
+      </div>
+      <a class="text-[#B8976A] tracking-widest uppercase text-xs font-bold border-b border-[#B8976A]/30 pb-1 hover:text-[#C41E3A] transition-colors no-underline" href="shop.html">View All</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="group">
+        <div class="relative mb-6 overflow-hidden aspect-[3/4] bg-white">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFCa19eef5f-IgudbemkVPfMoU22Tn1vga-nFPtQY7G0uCud18lFRJz2Iz9yC2Q_4Nk2k7EG7S97GgBnnjq1sOgtcpgNgfxdcW9XI7Qpn0GIdfv56LyKEF_1xBM9F8zcQgbu1RCWKF6M1rFimVXDPGup8UyoSlFKdt3YeECXXlnbNTGzq5GeKp0YH6wgaetKB93ilTH7u24QBfEgWOkJHPm9Xj251l1R1nu8aI6o-OuNiTOwIIiDytIoTUP82z2EJIp6byalGtCp4" alt="Crimson Solitude"/>
+          <button class="add-to-cart absolute bottom-0 left-0 right-0 bg-[#C41E3A] text-white py-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-xs font-bold tracking-widest uppercase" onclick="addToCart(event)">Quick Add</button>
+        </div>
+        <div class="text-center">
+          <h4 class="text-xl font-serif-italic mb-1">Crimson Solitude</h4>
+          <p class="text-xs text-stone-400 mb-2">عزلة قرمزية</p>
+          <p class="text-[#B8976A] font-medium">45.00 JD</p>
+        </div>
+      </div>
+      <div class="group">
+        <div class="relative mb-6 overflow-hidden aspect-[3/4] bg-white">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgeeJA1yP0MUirIiq5F-PRmySpNiMTUCtzdlrTlXzTuQKQqSx38HTtQCuthsaKJnHndHIYIeuQw6wBF22R5QI206Haw_7HG-jEw9A-gaDLuEqJDhv2SoEcO5-tGaMGYnCnS8YHAY4SINZ3DQMkgtn_rjHT7sCiE0_tQmQry0Fuq260GOmRwB6bvFFJaDjZRqy20KivUIiAX3OAA0WjL3lUjNo1bEyqzU_J1hsUHR_h_JErr5oPidQnQeDF4LDttRwXSYxmt83A6uU" alt="Midnight in Amman"/>
+          <button class="add-to-cart absolute bottom-0 left-0 right-0 bg-[#C41E3A] text-white py-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-xs font-bold tracking-widest uppercase" onclick="addToCart(event)">Quick Add</button>
+        </div>
+        <div class="text-center">
+          <h4 class="text-xl font-serif-italic mb-1">Midnight in Amman</h4>
+          <p class="text-xs text-stone-400 mb-2">منتصف الليل في عمان</p>
+          <p class="text-[#B8976A] font-medium">85.00 JD</p>
+        </div>
+      </div>
+      <div class="group">
+        <div class="relative mb-6 overflow-hidden aspect-[3/4] bg-white">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7s9bR0S68GTNRknrRH_xSECLUM90lEEk1Dagnl9MuLXfe7Z9F4VWg6TMTwZYVoJzbjc-v4dEAr1h2TAZwmWORiuQxf3fMG6OWvQYagJZJCcGz-BSVzXIjrm6HZtHbYCatN4aKHOMgD3g2fWXxm_-oomr9suEVYAi_AAxP4xbNAzrFqyCsyDhDhlshxumELz9GmAyTrAyKRfkpqvRLLyeWxoaI7oXcqZIJVF-G3EcysYO-N_qiozhDun6n6J59J5i602L4MXsRQkA" alt="Levant Dawn"/>
+          <button class="add-to-cart absolute bottom-0 left-0 right-0 bg-[#C41E3A] text-white py-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-xs font-bold tracking-widest uppercase" onclick="addToCart(event)">Quick Add</button>
+        </div>
+        <div class="text-center">
+          <h4 class="text-xl font-serif-italic mb-1">Levant Dawn</h4>
+          <p class="text-xs text-stone-400 mb-2">فجر الشام</p>
+          <p class="text-[#B8976A] font-medium">60.00 JD</p>
+        </div>
+      </div>
+      <div class="group">
+        <div class="relative mb-6 overflow-hidden aspect-[3/4] bg-white">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtHqBJ38KkEWG7ovLXw_IO1mZEYP0_u_by7oLnCPwvk9YsgjfDB9xarrz-gyIm31RI4UO3c3DW89BNnTDg8QD4FRM75BwA3n0XkFo597CPEO6XUNNsPO-mfd-iiE0AGS6_D3bqvfOitQT7nhe6OSoMKuR2CBeO3X0VmfqmFDQIQ6yRny5zT96bdR996ybjt-QrimsmNoN6TiAdzckYOgela8SXfidHpuEMCKmjyYLinWVQUzk111g_WHI6cEGaW2a1rUIxujTYBC0" alt="Royal Scent"/>
+          <button class="add-to-cart absolute bottom-0 left-0 right-0 bg-[#C41E3A] text-white py-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-xs font-bold tracking-widest uppercase" onclick="addToCart(event)">Quick Add</button>
+        </div>
+        <div class="text-center">
+          <h4 class="text-xl font-serif-italic mb-1">Royal Scent</h4>
+          <p class="text-xs text-stone-400 mb-2">عطر ملكي</p>
+          <p class="text-[#B8976A] font-medium">120.00 JD</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-14">
+      <a href="shop.html" class="inline-block border-2 border-[#C41E3A] text-[#C41E3A] py-4 px-12 font-bold tracking-widest text-xs hover:bg-[#C41E3A] hover:text-white transition-all no-underline">VIEW ALL PRODUCTS</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE BLACK IRIS STORY -->
+<section class="flex flex-col md:flex-row" style="min-height:600px">
+  <div class="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-white order-2 md:order-1">
+    <p class="text-[#B8976A] tracking-[0.4em] uppercase text-[10px] mb-6">Our Heritage / تراثنا</p>
+    <h2 class="text-5xl font-serif-italic text-stone-900 mb-4">The Black Iris</h2>
+    <h3 class="text-2xl font-serif-italic text-[#4A2D6B] mb-2" dir="rtl">السوسنة السوداء</h3>
+    <div class="w-16 h-[1px] bg-[#C41E3A] my-6"></div>
+    <p class="text-stone-600 leading-relaxed mb-10 max-w-lg">Indigenous to the hilly landscapes and desert plateaus of the Levant, the Black Iris is a symbol of resilience and mystery. At Ward, we celebrate this rare bloom as the soul of our identity — sourcing sustainably from local growers across Jerash and Ajloun.</p>
+    <a class="inline-block border-2 border-[#C41E3A] text-[#C41E3A] py-4 px-10 font-bold tracking-widest text-xs hover:bg-[#C41E3A] hover:text-white transition-all w-max no-underline" href="#">LEARN MORE</a>
+  </div>
+  <div class="w-full md:w-1/2 overflow-hidden order-1 md:order-2" style="min-height:400px">
+    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_gn8OCAcbkTmhkRpnKOoBVZF5vTXPp0VOaahLKGezLsXSLwkgYMPl6E5xwKOPrV6lt945p86Btf3M67ok92LDGsVS0nlLJDCgNNVv8hm-spI8pJ6F45dioAJU45BLbTIHaUD5iw6DjxfyqAWdlMPF41BqA3NoO5SmcNrw31zBuCF68HXC7EERUWUqFnrpT1jB8eGWNgmliki6VR9DWsEudBCXfzoByg-eM3tWDauHx-OKheijdE98-OtnxSlLR3tRxNfm41psYMg" alt="Black Iris of Jordan"/>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="bg-[#C41E3A] py-24 text-center px-8">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-serif-italic text-white mb-3">Join Our Garden</h2>
+    <h3 class="text-2xl font-serif-italic text-white/80 mb-6" dir="rtl">انضم إلى حديقتنا</h3>
+    <p class="text-white/70 text-xs tracking-widest uppercase mb-10">Seasonal lookbooks, exclusive offers, and early access to limited collections.</p>
+    <form id="newsletter-form" onsubmit="submitNewsletter(event)" class="flex max-w-md mx-auto">
+      <input type="email" placeholder="YOUR EMAIL ADDRESS" class="flex-1 px-6 py-4 text-xs tracking-widest outline-none bg-white text-stone-900 border-0 placeholder:text-stone-400"/>
+      <button type="submit" class="bg-[#1A0A0A] text-white px-8 py-4 font-bold tracking-widest text-xs hover:bg-stone-800 transition-colors">SUBSCRIBE</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-stone-900 text-stone-400 py-16 px-8">
+  <div class="max-w-[1600px] mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-[#B8976A]/20 pt-16 mb-12">
+      <div>
+        <h4 class="text-xl font-serif-italic text-white mb-6">Ward ورد</h4>
+        <p class="text-xs leading-loose tracking-wider uppercase opacity-60">The Botanical Atelier of Amman. Curating Jordan's finest flora since 2018.</p>
+        <p class="text-xs text-stone-500 mt-3" dir="rtl">متجر ورد للزهور الفاخرة — عمّان، الأردن</p>
+      </div>
+      <div>
+        <h5 class="text-[#B8976A] tracking-[0.2em] text-[10px] uppercase font-bold mb-6">Discover</h5>
+        <ul class="space-y-3 text-xs uppercase tracking-widest">
+          <li><a class="hover:text-[#B8976A] transition-colors no-underline" href="shop.html">Shop Collection</a></li>
+          <li><a class="hover:text-[#B8976A] transition-colors no-underline" href="shop.html">Occasions</a></li>
+          <li><a class="hover:text-[#B8976A] transition-colors no-underline" href="#">The Black Iris Story</a></li>
+          <li><a class="hover:text-[#B8976A] transition-colors no-underline" href="#">Floral Care Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-[#B8976A] tracking-[0.2em] text-[10px] uppercase font-bold mb-6">Contact</h5>
+        <ul class="space-y-3 text-xs uppercase tracking-widest">
+          <li>Abdoun, Amman, Jordan</li>
+          <li>+962 79 000 0000</li>
+          <li>hello@wardjordan.com</li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-[#B8976A] tracking-[0.2em] text-[10px] uppercase font-bold mb-6">Follow Us</h5>
+        <div class="flex flex-col gap-3 text-xs uppercase tracking-widest">
+          <a class="hover:text-white transition-colors no-underline" href="#">Instagram</a>
+          <a class="hover:text-white transition-colors no-underline" href="#">Pinterest</a>
+          <a class="hover:text-white transition-colors no-underline" href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-t border-stone-800 pt-8">
+      <p class="text-[10px] tracking-widest uppercase">© 2025 Ward — <span dir="rtl">جميع الحقوق محفوظة</span> — Jordanian Luxury Flowers</p>
+      <div class="flex gap-6 text-[10px] tracking-widest uppercase">
+        <a class="hover:text-white no-underline" href="#">Terms</a>
+        <a class="hover:text-white no-underline" href="#">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body></html>

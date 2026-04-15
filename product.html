@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ward ورد — Rose Reverie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+.font-serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+.liquid-glass { background: rgba(255,253,248,0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.gold-bracket-tl { position:absolute; top:-1px; left:-1px; width:24px; height:24px; border-top:1px solid #B8976A; border-left:1px solid #B8976A; }
+.gold-bracket-br { position:absolute; bottom:-1px; right:-1px; width:24px; height:24px; border-bottom:1px solid #B8976A; border-right:1px solid #B8976A; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+input:focus, textarea:focus { outline: none !important; border-bottom-color: #9e0027 !important; box-shadow: none !important; }
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#9e0027",
+        "primary-container": "#c41e3a",
+        "secondary": "#755a32",
+        "tertiary": "#5d3f7e",
+        "surface": "#fbf9f4",
+        "surface-container": "#efeee9",
+        "surface-container-low": "#f5f3ee",
+        "surface-container-lowest": "#ffffff",
+        "on-surface": "#1b1c19",
+        "background": "#fbf9f4",
+        "outline": "#8f6f6f",
+        "outline-variant": "#e3bebd"
+      },
+      borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px", full: "9999px" },
+      fontFamily: { headline: ["EB Garamond", "serif"], body: ["Inter", "sans-serif"], label: ["Inter", "sans-serif"] }
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+<!-- Nav -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 bg-white/10 backdrop-blur-xl border-b border-[#B8976A]/20">
+<div class="flex justify-between items-center px-8 md:px-12 py-5 max-w-[1920px] mx-auto">
+  <a href="index.html" class="text-3xl font-serif italic tracking-tighter text-[#C41E3A] no-underline">Ward ورد</a>
+  <div class="hidden md:flex items-center gap-10">
+    <a href="index.html" class="text-stone-600 hover:text-[#C41E3A] transition-colors uppercase text-xs tracking-[0.2em]">Home</a>
+    <a href="shop.html" class="text-stone-600 hover:text-[#C41E3A] transition-colors uppercase text-xs tracking-[0.2em]">Shop</a>
+    <a href="product.html" class="text-[#C41E3A] uppercase text-xs tracking-[0.2em] border-b border-[#B8976A] pb-0.5">Featured</a>
+    <a href="checkout.html" class="text-stone-600 hover:text-[#C41E3A] transition-colors uppercase text-xs tracking-[0.2em]">Checkout</a>
+  </div>
+  <div class="flex items-center gap-5">
+    <button class="text-stone-600 hover:text-[#C41E3A] transition-all"><span class="material-symbols-outlined">search</span></button>
+    <button onclick="openCart()" class="text-[#C41E3A] relative">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      <span id="cart-count" class="absolute -top-1 -right-1 bg-[#C41E3A] text-white text-[10px] w-4 h-4 rounded-full hidden items-center justify-center">0</span>
+    </button>
+    <button id="mobile-menu-toggle" class="md:hidden material-symbols-outlined text-stone-600">menu</button>
+  </div>
+</div>
+</nav>
+
+<main class="pt-32 pb-24 max-w-[1920px] mx-auto px-8 md:px-12">
+  <!-- Breadcrumb -->
+  <nav class="mb-12 flex items-center gap-4 text-xs uppercase tracking-widest text-stone-500">
+    <a href="index.html" class="hover:text-[#9e0027] transition-colors">Home</a>
+    <span class="text-stone-300">/</span>
+    <a href="shop.html" class="hover:text-[#9e0027] transition-colors">Shop</a>
+    <span class="text-stone-300">/</span>
+    <a href="shop.html" class="hover:text-[#9e0027] transition-colors">Roses</a>
+    <span class="text-stone-300">/</span>
+    <span class="text-[#9e0027] font-semibold">Rose Reverie</span>
+  </nav>
+
+  <!-- Product Hero -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+    <!-- Gallery -->
+    <div class="lg:col-span-7 flex flex-col gap-5">
+      <div class="relative group aspect-[4/5] overflow-hidden bg-surface-container-low">
+        <div class="gold-bracket-tl"></div>
+        <div class="gold-bracket-br"></div>
+        <img alt="Rose Reverie — deep crimson roses" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArOiz5QcQG_cfvGH9ieQucs1vmspTfPSU-JqxPUrbPdi-haHGFjB_-mIVlfu3bCg9q5zIgTtmvFeXH-TIfffNSloaxoFOK4jX4X28vdztX1h1xOaRGcSTJpx8Q95sXPYaz221FxvhpdR8hhyRPnMGkSK14kaTofYpgPWme2QBpj1z_HE5UjAiYMHhXaQgCzF1kXyKz4QCXJ8eB1XPgP1IujibsWoHO5zl8dTgiFi1En4c8YlZa5rpqoTEbSA-qD54VOTqzfRvWSl8"/>
+      </div>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="aspect-square border border-[#C41E3A]/20 p-1 cursor-pointer">
+          <img class="w-full h-full object-cover" alt="Rose petal detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsYjwSG6ls9vQHONI6lbMz1qL65rcMQMkx1w5CahUoAlHffu1w5lXWiR7TVBMMTQnjLYmYuKw1Yt_XpGYyFUslMCbK3IfKO5jxIpK946oXsUVuYMq8G2XKAEm8UQUSuKRr9t9XRCEAtNAsicvAvXBQ1171wpe2r9up0qWzyTPBtYILBCQ4iKtKOp6jUcvYQ2iAkezXzwbXwzJKjliGPU9khHmiuXs4_kgXr0zzIQvPY4hMHYosEt9g1to4AR6tyVgXdzqqPjUecOQ"/>
+        </div>
+        <div class="aspect-square opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+          <img class="w-full h-full object-cover" alt="Rose bouquet in ceramic vase" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA470vShd0zd2gJ7KdFTNc5GMetuHqyiarViIsoE8ajZP4N7JE8hlLzJkxn-4NjU1wMIob4oYWSAPlGnvJ0BLZDHAhIJTtZaEB3gP6tMPd4fceH8Ck5PZ6bPopYcpmibQ3BXfnKjjpAxShlvFRMfI976xu5meES1sPM8QY2HnUvlrt0fp4bOC0mr79HPe6M--FTKif1jDONshLybjf2AeSU-GESmajRoVSF-AMSPFjfegD6cQ8Gjb6SSYk3NIVC3wAE8yB7WUFEpUI"/>
+        </div>
+        <div class="aspect-square opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+          <img class="w-full h-full object-cover" alt="Single red rose" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaobYh5M5AAlUKYoPvUevdVCfjzYmR1cEEDdwXnN4mPBQIvRe_WVLEmsSnOU46MmsMzUcEeRespDTLJot9runYpR7O3tPpYP6Ou1AwJkyXJki1RGxycFzws-Z5mm8tUS1_OTfwS27sHBReaeV1ZHwwftfKGby-oUqtqpP5SpyPw6wPUFvMOfLw78exu5KeTRjT1sbz1hkAXXCLU3NOVUVsBkSjHYuqC4Pes6NRWJ2R1-D6659YS7LyuxqY8fJ5FuVOihP6pmSUS2M"/>
+        </div>
+        <div class="aspect-square opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+          <img class="w-full h-full object-cover" alt="Artisan arranging bouquet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBicrJS4VhixLvIzYca98EhBuw9LmSDMYwuysVt8QwCMLyJWJYFZltPfkZsdrVGgfo8SnocfE2HZ8vF9BsZ8L25kvU7jTf6puQZEE0OcwwMqMVl_q07KfFIg4brmEnBFPKA9URt9PTTtRSTnSXMSbaPjpWyeqcgsn_aPfVmjK_SihbnVv6cNklPw61G0P9sDh7zrCb4ISif998I3obknE_tVhtRkgmRMxcFUG3zKnBH_s0ZHu_5Sv0hlyEEfmmh4JHl6tq3WoMMyzQ"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="lg:col-span-5 flex flex-col">
+      <div class="mb-8">
+        <span class="text-[#755a32] uppercase text-xs tracking-[0.4em] mb-4 block">Roses</span>
+        <h1 class="text-5xl md:text-6xl font-headline font-bold text-on-surface mb-2 tracking-tight">Rose Reverie</h1>
+        <h2 class="text-3xl md:text-4xl font-headline italic text-[#9e0027]/80 mb-6">وردة الأحلام</h2>
+        <div class="flex items-center gap-4 mb-8">
+          <div class="flex text-[#755a32]">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0;">star_half</span>
+          </div>
+          <span class="text-xs uppercase tracking-widest text-stone-400">4.8 Rating · 124 Reviews</span>
+        </div>
+        <p class="text-2xl font-serif text-[#755a32] mb-8">35 JD</p>
+        <p class="text-stone-600 leading-relaxed font-serif italic text-lg mb-10 max-w-[500px]">
+          A poetic ensemble of our deepest crimson roses, hand-selected at the first light of dawn. Rose Reverie is a symphony of scent and velvet textures, designed to evoke the timeless romance of the Jordanian highlands.
+        </p>
+      </div>
+
+      <!-- Selectors -->
+      <div class="space-y-8">
+        <div>
+          <span class="block text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-4">Size Selection</span>
+          <div class="flex gap-4">
+            <button class="px-8 py-3 border border-stone-200 text-stone-600 hover:border-[#9e0027] transition-all text-xs tracking-widest">S</button>
+            <button class="px-8 py-3 border-2 border-[#9e0027] text-[#9e0027] font-bold text-xs tracking-widest">M</button>
+            <button class="px-8 py-3 border border-stone-200 text-stone-600 hover:border-[#9e0027] transition-all text-xs tracking-widest">L</button>
+          </div>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-4">Floral Palette</span>
+          <div class="flex gap-4">
+            <button class="w-8 h-8 rounded-full bg-[#C41E3A] ring-2 ring-offset-2 ring-[#C41E3A]"></button>
+            <button class="w-8 h-8 rounded-full bg-[#E5B6AD] hover:scale-110 transition-transform"></button>
+            <button class="w-8 h-8 rounded-full bg-[#F5F5F5] border border-stone-200 hover:scale-110 transition-transform"></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-4">Delivery Date</span>
+            <input class="w-full bg-transparent border-b border-stone-300 py-2 text-sm text-stone-600" type="date"/>
+          </div>
+          <div class="flex items-end">
+            <p class="text-[10px] italic text-stone-400 leading-tight">Same day delivery in Amman if ordered before 2PM.</p>
+          </div>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-4">Personal Inscription</span>
+          <textarea class="w-full bg-transparent border-b border-stone-300 py-2 text-sm text-stone-600 font-serif italic placeholder:text-stone-300 resize-none" placeholder="Write a message to be handwritten on our gold-leaf card..." rows="3"></textarea>
+        </div>
+        <div class="flex flex-col gap-4 pt-2">
+          <button onclick="addToCart('Rose Reverie', 35)" class="w-full bg-[#9e0027] text-white py-5 text-xs font-bold tracking-[0.3em] uppercase hover:bg-[#C41E3A] active:scale-95 transition-all duration-300">
+            Add to Cart
+          </button>
+          <button class="w-full flex items-center justify-center gap-2 py-3 text-xs tracking-widest text-stone-500 hover:text-[#755a32] transition-colors group">
+            <span class="material-symbols-outlined text-sm">favorite</span>
+            <span>Add to Wishlist</span>
+            <div class="h-px bg-[#755a32] w-0 group-hover:w-12 transition-all duration-500"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Strip -->
+  <div class="mt-24 bg-[#f5f3ee] py-14 px-8 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="flex items-center gap-5">
+      <span class="material-symbols-outlined text-[#755a32] text-3xl">local_shipping</span>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-on-surface mb-1">Complimentary Delivery</h4>
+        <p class="text-[11px] text-stone-500 tracking-wider">Across all Amman districts for orders over 50 JD.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-5 md:border-x border-stone-200 md:px-10">
+      <span class="material-symbols-outlined text-[#755a32] text-3xl">eco</span>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-on-surface mb-1">Freshness Guaranteed</h4>
+        <p class="text-[11px] text-stone-500 tracking-wider">Direct from our botanical atelier to your sanctuary.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-5">
+      <span class="material-symbols-outlined text-[#755a32] text-3xl">bolt</span>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-on-surface mb-1">Same Day Artisanship</h4>
+        <p class="text-[11px] text-stone-500 tracking-wider">Express curation for life's unexpected moments.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <section class="mt-32">
+    <div class="flex justify-between items-end mb-14">
+      <div>
+        <span class="text-[#755a32] uppercase text-[10px] tracking-[0.5em] mb-3 block">Curation</span>
+        <h3 class="text-4xl md:text-5xl font-headline italic text-on-surface">You May Also Like</h3>
+      </div>
+      <a href="shop.html" class="text-xs uppercase tracking-[0.3em] text-[#9e0027] border-b border-[#9e0027] pb-1 hover:opacity-70 transition-all">Explore Collections</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="group cursor-pointer">
+        <a href="shop.html" class="block no-underline">
+          <div class="aspect-[3/4] overflow-hidden mb-5">
+            <img alt="Amman Morning" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfhIxAyyWq8X9Zy_PmPoCE1nDHfTrJfs0uJWXdfMsHCCMBNdvMAXSfG5jPcWoK5FoWJTVE5rzHFfrDpSD1P5dJV-6juJOIBbYyKYn6zzQZft33wSChEzwafEqJP9VrpBljMTA1egkDyB5rOOk47KjvvZvwM3kf8fnkAxHCcy1uSsLDsTfL9vzQ5S1rCycwq1-5_AbP-GWV2-5xTpFrqTmjP0ZN-AG9fMI07rLUB3tjZKvVgVRUyo4CGL-DXbi0F0sgaaB4tpqNIus"/>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h5 class="text-lg font-headline font-bold text-on-surface group-hover:text-[#9e0027] transition-colors">Amman Morning</h5>
+              <p class="text-[10px] uppercase tracking-widest text-stone-400">Pastel Symphony</p>
+            </div>
+            <span class="text-sm font-serif text-[#755a32]">28 JD</span>
+          </div>
+        </a>
+      </div>
+      <div class="group cursor-pointer">
+        <a href="shop.html" class="block no-underline">
+          <div class="aspect-[3/4] overflow-hidden mb-5">
+            <img alt="Petra Bouquet" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw18Fs2hyLLXLxnwQqc1D-mRXnkG2bfLmih0TYGpLw7DkuRg5I1H-pQWU7UInR3T8rC5Ed6AapQEqLSInP_NhZYrHLZhk5vt731fVNa8i9HleEe_CEgNu1AQwpRys8Q674qAeoF8mB5nN6LL3J_3s7VEIjPnyr2MvUA3SScICxsEGDLAUsSceoIjvTj2olWbH5pfOnUD48ETT7A6tmFfPOeA_B1ckAh_n8cJH-qU5SAeSz-iNPDB-8yuFLGgjka68YaVDJe9dVRRk"/>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h5 class="text-lg font-headline font-bold text-on-surface group-hover:text-[#9e0027] transition-colors">Petra Bouquet</h5>
+              <p class="text-[10px] uppercase tracking-widest text-stone-400">Heritage Earth</p>
+            </div>
+            <span class="text-sm font-serif text-[#755a32]">42 JD</span>
+          </div>
+        </a>
+      </div>
+      <div class="group cursor-pointer">
+        <a href="shop.html" class="block no-underline">
+          <div class="aspect-[3/4] overflow-hidden mb-5">
+            <img alt="Black Iris Dream" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvfbDgk5ufobP2HZqW33inKBDETL4KLLJ7YpWClXFMawP-ckaSqRlF7XgyFN1Kcfu7_rzYOY0iSK4KdKwt_zeW8SwyG2qDKnLmWGyFBN6nWuDd_pYZ_GMc9cOL5LNdiUsao3S7TF9xmSHMR_ItgxgRB0Wfd8rNeIw2K4n8S40HJV-e7cPrpN9a_fmj_fns0ipm0dkTMft-pEuL2XRuAsY5vXs6wWw5iwoJnT0aDm4htJ1f2hBYh7MgPbS6p8ztSlw4DxfW8K2HHUo"/>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h5 class="text-lg font-headline font-bold text-on-surface group-hover:text-[#9e0027] transition-colors">Black Iris Dream</h5>
+              <p class="text-[10px] uppercase tracking-widest text-stone-400">Royal Collection</p>
+            </div>
+            <span class="text-sm font-serif text-[#755a32]">55 JD</span>
+          </div>
+        </a>
+      </div>
+      <div class="group cursor-pointer">
+        <a href="shop.html" class="block no-underline">
+          <div class="aspect-[3/4] overflow-hidden mb-5">
+            <img alt="Desert Bloom" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaEc7I6QZB8ZWVRtAnZFXoVde-Z09k__SnZrXEnWghc_sb3y40OnHL9uBgAGE7U8ogNTVj6ThW5iGe-LTnlOWP1IiKOCgu_km63n7YaaoppQ_VimCzuyp3KhIZyOVjHjGQTYcIvHkmjcTJpiIkiESXPz90sFK5yCcQ1rk9dVUiEs5U1OSmL4zOGZMCAJaGlHFQRY7e3K4WSlJUNPmJKoTozGskhQO8cRQesWDvL83i4gj3gI1RmhaD4QHbPdFE-a_sABTQf92LBSc"/>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h5 class="text-lg font-headline font-bold text-on-surface group-hover:text-[#9e0027] transition-colors">Desert Bloom</h5>
+              <p class="text-[10px] uppercase tracking-widest text-stone-400">Arid Elegance</p>
+            </div>
+            <span class="text-sm font-serif text-[#755a32]">30 JD</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-stone-950 text-stone-200">
+  <div class="flex flex-col md:flex-row justify-between items-center px-8 md:px-12 py-20 max-w-[1920px] mx-auto gap-12 border-t border-stone-800">
+    <div class="flex flex-col gap-5 items-center md:items-start max-w-sm">
+      <a href="index.html" class="text-3xl font-serif italic text-[#C41E3A] no-underline">Ward ورد</a>
+      <p class="text-stone-500 text-xs tracking-widest leading-relaxed text-center md:text-left">The Botanical Atelier. Curation of luxury floral art in the heart of Amman. Since 2024.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-10">
+      <div class="flex flex-col gap-3">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-stone-600 mb-1">Navigation</span>
+        <a href="index.html" class="text-xs uppercase tracking-widest text-stone-400 hover:text-[#C41E3A] transition-colors">Home</a>
+        <a href="shop.html" class="text-xs uppercase tracking-widest text-stone-400 hover:text-[#C41E3A] transition-colors">Shop</a>
+        <a href="checkout.html" class="text-xs uppercase tracking-widest text-stone-400 hover:text-[#C41E3A] transition-colors">Checkout</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-stone-600 mb-1">Concierge</span>
+        <a href="#" class="text-xs uppercase tracking-widest text-stone-400 hover:text-[#C41E3A] transition-colors">Shipping &amp; Care</a>
+        <a href="#" class="text-xs uppercase tracking-widest text-stone-400 hover:text-[#C41E3A] transition-colors">Contact</a>
+      </div>
+    </div>
+    <p class="text-stone-600 text-[10px] uppercase tracking-[0.2em] text-center">© 2024 Ward ورد Botanical Atelier. Amman, Jordan.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

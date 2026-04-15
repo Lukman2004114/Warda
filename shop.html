@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ward ورد — Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#9e0027",
+        "primary-container": "#c41e3a",
+        "on-primary": "#ffffff",
+        "secondary": "#755a32",
+        "tertiary": "#5d3f7e",
+        "surface": "#fbf9f4",
+        "surface-container": "#efeee9",
+        "surface-container-low": "#f5f3ee",
+        "surface-container-lowest": "#ffffff",
+        "on-surface": "#1b1c19",
+        "on-background": "#1b1c19",
+        "background": "#fbf9f4",
+        "outline": "#8f6f6f",
+        "outline-variant": "#e3bebd",
+        "on-primary-fixed-variant": "#920023"
+      },
+      borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px", full: "9999px" },
+      fontFamily: { headline: ["EB Garamond", "serif"], body: ["Inter", "sans-serif"], label: ["Inter", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+.liquid-glass { background: rgba(255,253,248,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.product-card-hover:hover .add-to-cart-overlay { opacity: 1; transform: translateY(0); }
+.corner-bracket-tl { position:absolute; top:12px; left:12px; width:12px; height:12px; border-top:0.5px solid #B8976A; border-left:0.5px solid #B8976A; }
+.corner-bracket-br { position:absolute; bottom:12px; right:12px; width:12px; height:12px; border-bottom:0.5px solid #B8976A; border-right:0.5px solid #B8976A; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; height:16px; width:16px; border-radius:50%; background:#9e0027; cursor:pointer; }
+</style>
+</head>
+<body class="bg-surface text-on-background font-body">
+
+<!-- Nav -->
+<header id="main-nav" class="fixed top-0 left-0 right-0 z-50 liquid-glass">
+<div class="flex justify-between items-center w-full px-8 md:px-12 py-5 max-w-screen-2xl mx-auto">
+  <div class="flex items-center gap-10">
+    <a href="index.html" class="text-3xl font-headline italic text-[#C41E3A] no-underline">Ward ورد</a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="text-stone-600 hover:text-[#C41E3A] transition-colors text-sm">Home</a>
+      <a href="shop.html" class="text-[#C41E3A] border-b border-[#B8976A] pb-0.5 text-sm">Shop</a>
+      <a href="product.html" class="text-stone-600 hover:text-[#C41E3A] transition-colors text-sm">Featured</a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-5">
+    <button onclick="openCart()" class="relative text-stone-600 hover:text-[#C41E3A] transition-colors">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      <span id="cart-count" class="absolute -top-1 -right-1 bg-[#C41E3A] text-white text-[10px] w-4 h-4 rounded-full hidden items-center justify-center">0</span>
+    </button>
+    <button class="material-symbols-outlined text-stone-600 hover:text-[#C41E3A] transition-colors">person</button>
+    <button id="mobile-menu-toggle" class="md:hidden material-symbols-outlined text-stone-600">menu</button>
+  </div>
+</div>
+</header>
+
+<!-- Banner -->
+<section class="mt-20 w-full bg-[#C41E3A] py-20 px-8 md:px-12 relative overflow-hidden">
+<div class="max-w-screen-2xl mx-auto relative z-10">
+  <nav class="mb-4">
+    <a href="index.html" class="text-white/60 text-sm tracking-widest uppercase hover:text-white">Home</a>
+    <span class="text-white/60 text-sm tracking-widest uppercase"> › Shop</span>
+  </nav>
+  <h2 class="text-6xl md:text-8xl font-headline italic text-white mb-4">Shop / المتجر</h2>
+  <p class="text-white/80 text-lg font-light max-w-xl">Curated botanical artistry from the heart of Jordan</p>
+</div>
+<div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-[#4A2D6B]/30 blur-[100px] pointer-events-none"></div>
+</section>
+
+<!-- Main -->
+<main class="max-w-screen-2xl mx-auto px-8 md:px-12 py-20 flex gap-12">
+
+  <!-- Filters Sidebar -->
+  <aside class="hidden lg:block w-72 sticky top-28 h-fit flex-shrink-0">
+    <div class="flex flex-col gap-8">
+      <div class="flex justify-between items-end">
+        <div>
+          <h3 class="font-headline italic text-2xl text-[#9e0027]">Filters</h3>
+          <p class="text-xs uppercase tracking-[2px] text-stone-400">Refine Selection</p>
+        </div>
+        <button class="text-xs uppercase tracking-wider text-[#755a32] hover:text-[#9e0027] transition-colors">Clear All</button>
+      </div>
+      <div class="space-y-7">
+        <!-- Categories -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-[#9e0027] font-bold border-l-2 border-[#B8976A] pl-4">
+            <span class="material-symbols-outlined text-sm">filter_list</span>
+            <span class="text-xs uppercase tracking-widest">Categories | الفئات</span>
+          </div>
+          <ul class="pl-4 space-y-2.5">
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Roses | الورد</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">24</span></li>
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Black Iris | السوسنة السوداء</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">08</span></li>
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Orchids | الأوركيد</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">12</span></li>
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Tulips | التيوليب</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">15</span></li>
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Seasonal | موسمي</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">09</span></li>
+            <li class="flex justify-between group cursor-pointer"><span class="text-stone-500 group-hover:text-[#9e0027] transition-colors text-sm">Wedding | زفاف</span><span class="text-[10px] text-stone-300 group-hover:text-[#B8976A]">11</span></li>
+          </ul>
+        </div>
+        <!-- Price -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-stone-500 pl-4">
+            <span class="material-symbols-outlined text-sm">payments</span>
+            <span class="text-xs uppercase tracking-widest">Price | السعر</span>
+          </div>
+          <div class="pl-4 pr-2">
+            <input class="w-full appearance-none cursor-pointer accent-[#9e0027]" max="150" min="5" type="range" value="75" style="height:1px;background:#e5e7eb;"/>
+            <div class="flex justify-between mt-3 text-[10px] text-stone-400 tracking-widest"><span>5 JD</span><span>150 JD</span></div>
+          </div>
+        </div>
+        <!-- Occasion -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-stone-500 pl-4">
+            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+            <span class="text-xs uppercase tracking-widest">Occasion | المناسبة</span>
+          </div>
+          <div class="pl-4">
+            <select class="w-full bg-transparent border-b border-stone-200 text-stone-500 text-sm py-2 px-0 focus:outline-none focus:border-[#9e0027]">
+              <option>Select Occasion</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Newborn</option>
+              <option>Get Well</option>
+            </select>
+          </div>
+        </div>
+        <!-- Color -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-stone-500 pl-4">
+            <span class="material-symbols-outlined text-sm">palette</span>
+            <span class="text-xs uppercase tracking-widest">Color | اللون</span>
+          </div>
+          <div class="pl-4 flex flex-wrap gap-3">
+            <button class="w-6 h-6 rounded-full bg-[#C41E3A] ring-2 ring-offset-2 ring-[#C41E3A]"></button>
+            <button class="w-6 h-6 rounded-full bg-white border border-stone-300"></button>
+            <button class="w-6 h-6 rounded-full bg-pink-400"></button>
+            <button class="w-6 h-6 rounded-full bg-purple-800"></button>
+            <button class="w-6 h-6 rounded-full bg-yellow-400"></button>
+            <button class="w-6 h-6 rounded-full bg-orange-500"></button>
+          </div>
+        </div>
+      </div>
+      <button class="w-full bg-[#9e0027] text-white py-4 text-xs uppercase tracking-[2px] hover:bg-[#920023] active:scale-95 transition-all">Apply Filters</button>
+    </div>
+  </aside>
+
+  <!-- Product Grid -->
+  <section class="flex-1">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-y-14 gap-x-8">
+
+      <!-- Card: Rose Reverie -->
+      <div class="group cursor-pointer product-card-hover">
+        <a href="product.html" class="block no-underline">
+          <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Crimson rose arrangement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpyhj3qxi_YjfSxBBcBJ6sT8G77mzm3jjnbgfWqFtZ_lcCMB0D9qhpaNwCgjf58Om9VbkJ5dD8eMMef7v5ho69WxCnc8QiPvRiFLGTl4FZbgJB8QAHMboX56YG7zTyezAQ1BRCVDdl2yVCDnIrJMMNEVmjmitb4INUvjVdhRfrJqCc0l3PEc2Xs2gkh2YFyxInjm0yuKPMt5CHm3m1uGrpXs9pHWyEmXD_fW-QABJttjQOek-4DioHmS-Ak_5S7jbrjiSBIrqzpeo"/>
+            <span class="absolute top-4 right-4 px-3 py-1 bg-[#C41E3A] text-white text-[10px] uppercase tracking-widest">New</span>
+            <div class="corner-bracket-tl"></div>
+            <div class="corner-bracket-br"></div>
+            <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+              <button onclick="event.preventDefault(); addToCart(event)" data-name="Rose Reverie" data-price="25" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+                <span class="material-symbols-outlined">shopping_cart</span>
+              </button>
+            </div>
+          </div>
+          <div class="text-center">
+            <h4 class="text-2xl font-headline italic text-[#1b1c19]">Rose Reverie</h4>
+            <p class="text-xs text-stone-400 mb-1">أحلام الورد</p>
+            <p class="text-[#755a32] font-medium">25 JD</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card: Black Iris Dream -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Rare black iris flower" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBALB8Bb3Xu1NmQDL_fwP9LDvtIkedVDHQTEfdzoSrUo5TM3IYIoF3O3MnIWBnoMPQVMeJ1eMv-Q-CuI0ikIRDv10TF3eZ42C1yWV2hLHWgsuR5e17w49ViXaQAOP9gOFS-1EX36hqTOLVjSyxqnmAohMFbeAoLCoKkEemi6MUBnKJ7bcVy3UlOAC0wwUHCHm7i-RBYliHpCnlPqEPWpayLgXCZ8F3zVP_39pRE2jRYh8nxdFj54iHJTiCsW1q7xraVva3jRtJR83A"/>
+          <span class="absolute top-4 right-4 px-3 py-1 bg-[#5d3f7e] text-white text-[10px] uppercase tracking-widest">Limited</span>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Black Iris Dream" data-price="45" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Black Iris Dream</h4>
+          <p class="text-xs text-stone-400 mb-1">حلم السوسنة السوداء</p>
+          <p class="text-[#755a32] font-medium">45 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Petra Bouquet -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Petra inspired bouquet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtAfbYI_y_reXlLH59gSr0jA5z75SsMYEg7-kWs7Tn1CINJ4Q7Em6b6pxPPvM1w-aquW-HNA1zHVwv_20mz2AZds9PgQLC3ADo4EM2equ2oOOnFSn2MdlaYtyLDHAs2bymBlKeJNqEbXrgZ3w8Hdtjg6d0WVBFfoO2RJxG_0xQ__BGyVUEconWCAy_CdDYf2r2y5nlrv0pFqjve4IiYwtlOS7OnXMeAsZ57NgWR4C-ACbeW-X2t_n5lwegumUOXBn8qhCtY1xCCgk"/>
+          <span class="absolute top-4 right-4 px-3 py-1 bg-stone-900 text-white text-[10px] uppercase tracking-widest">Bestseller</span>
+          <div class="corner-bracket-tl"></div>
+          <div class="corner-bracket-br"></div>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Petra Bouquet" data-price="35" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Petra Bouquet</h4>
+          <p class="text-xs text-stone-400 mb-1">باقة البتراء</p>
+          <p class="text-[#755a32] font-medium">35 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Amman Morning -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amman morning flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGqaT1MffjPkCx0So7fTZOdhDoI4mus1RS_K3SBQNuTj6R5e7jmED3LxnZxAvmz4_08Axt41wWD-vC-HZT9gWT8RHarnr04LmiVHuYjCjGiXpWXySatiYqHsXI6BLPke4o1b4qXkVwb6BktU1wcLsPdWuSh7aRRxX5sZD1ipzIoPIpLH624sNqiBtFRKFC7yogQuIlngkRd3SKcJy-wgTFJptIbbU0_0TUmxC4Uvm58Wv_prtGX_d8SvCVZyUgfdJ0QDom4B_UWbw"/>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Amman Morning" data-price="20" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Amman Morning</h4>
+          <p class="text-xs text-stone-400 mb-1">صباح عمان</p>
+          <p class="text-[#755a32] font-medium">20 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Desert Bloom -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Desert succulents arrangement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBumP-btn1Vp840DftV_URjaaHGWQ3yo2hIjwYbVqOV4LEvYiRXrpMHcNVzIRdBHsJKeGb7FZSfdPv50JZnfE401k6tMtAYpJy_IQJNq98h3B1ZboZnDtpC3m19bBg-fRttmLgPV9Th7TeITavG-3toGxIZwWqtl2yqsaGE7LRl8EuzCnVNQRLUcHWZZ7cn6vYKV_YmTvrpsu2tkNvLgPymcILKToONEDNWJ1auq8WD89tKJ9e0L4baezvkqBZuKGakS6Pim_8ky3s"/>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Desert Bloom" data-price="30" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Desert Bloom</h4>
+          <p class="text-xs text-stone-400 mb-1">أزهار الصحراء</p>
+          <p class="text-[#755a32] font-medium">30 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Royal Orchids -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Purple orchids in tall glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG5aV-BiKSu0Z9Y7GisQtMcYaBsORxoSoz1eRxPHewOgTYwU-cs4-joWkthjL_bsvcr_WioCqXQZErV5UQLgJx-809Ff-qfkhCuQrDB_FAIIT53YoShVZuljJJUtuWZ2gFgcElzWCqka3zBbcYgYwwgjsgbw-PrhyGhJdP_6xaw7YSMi_2GEKlDT5qmojOzRHha2N16ddKrA3dI1g08E4GZUrIvXq2j9vzVtYOlQ0_nJy5mnB5LBvQkTACW09NV91n2VEC22PnnyE"/>
+          <span class="absolute top-4 right-4 px-3 py-1 bg-[#5d3f7e] text-white text-[10px] uppercase tracking-widest">Limited</span>
+          <div class="corner-bracket-tl"></div>
+          <div class="corner-bracket-br"></div>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Royal Orchids" data-price="65" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Royal Orchids</h4>
+          <p class="text-xs text-stone-400 mb-1">الأوركيد الملكي</p>
+          <p class="text-[#755a32] font-medium">65 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Wadi Rum Sunset -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Wadi Rum sunset floral composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNibMT_2dDzWNmqXtrMeiPTUqOsZSoFLPVw1XYX1iYLaDX091xEyQuIjfk_MUwDcMDk9gk_5onqz-r3F__JQ8rLj7qgRwdIUyjDUVvfetgk3hFGBlJV9TepNCUK_wBIRXFo3kMaFVGO7B0RYEGe_u-JkGTjC7tWm9lko-bh7vurHhfZM8KDdC8sq3GGSpLaVakzSyljF6Y01ZAYmaww-gtxZiYYOCX0lQTYWwvgu0OKbsThlDaUXe96ySU0hjCVKUVkElJSf7C2Mo"/>
+          <span class="absolute top-4 right-4 px-3 py-1 bg-[#C41E3A] text-white text-[10px] uppercase tracking-widest">New</span>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Wadi Rum Sunset" data-price="32" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Wadi Rum Sunset</h4>
+          <p class="text-xs text-stone-400 mb-1">غروب وادي رم</p>
+          <p class="text-[#755a32] font-medium">32 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Jasmine Garden -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="White jasmine garden flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBbrpa7wzollXIsxBc53nNnq40SNIH237_BfLcb_IXLp0qAHDdeUmEB5RjK0BvgbTq0UZBMvX1oQTfQezIcS7LTvjY1VYXo5J_kNVyj98zEkY4ddh20mkN0PvnBCX6GsSoV0nCehldRvFJkwkSqSBcNxmYcUF7YcV4XNzgjQPDg3bmwMT1heIsiwuEKBYkLFSTlW9JthcbeuytReQW_gajgeDebAflxbnFcHAJFbwZWtMq_5aZIIFJUigg82Z_CgOHjyV4bv1HWRw"/>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Jasmine Garden" data-price="28" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Jasmine Garden</h4>
+          <p class="text-xs text-stone-400 mb-1">حديقة الياسمين</p>
+          <p class="text-[#755a32] font-medium">28 JD</p>
+        </div>
+      </div>
+
+      <!-- Card: Eid Celebration -->
+      <div class="group cursor-pointer product-card-hover">
+        <div class="relative aspect-[4/5] bg-[#efeee9] overflow-hidden mb-5">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Eid celebration luxury bouquet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCw5h2jpGIq1yEMrxke_xXbNSDXj1V-oHH4Acw7JePXtG26fuY7J8WZg_sKWfk79cTYoFbxC9zcZoNqWPa6K84pOcFYdWPEU-zgabQRT0VrCQPibR6S8sQwTsG2qwwXhnXmq-Bh0v3QDP8-kuxG12ijOUUJxeYnQ9HDBdRFb5rzixiYsHxoxj0awiQ_rIk1Q7o-SQrzyYDv9d0EQd-bZ1fkZ_AJz8j-4hgTFFyATJULmBzAfIKQqw085ZAtbccfJMIo1RKr42crd8"/>
+          <span class="absolute top-4 right-4 px-3 py-1 bg-[#C41E3A] text-white text-[10px] uppercase tracking-widest">Eid Special</span>
+          <div class="corner-bracket-tl"></div>
+          <div class="corner-bracket-br"></div>
+          <div class="add-to-cart-overlay opacity-0 translate-y-4 absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px] transition-all duration-300">
+            <button onclick="addToCart(event)" data-name="Eid Celebration" data-price="50" class="bg-white/90 text-[#9e0027] p-4 rounded-full shadow-xl hover:bg-[#9e0027] hover:text-white transition-colors">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-center">
+          <h4 class="text-2xl font-headline italic text-[#1b1c19]">Eid Celebration</h4>
+          <p class="text-xs text-stone-400 mb-1">احتفال العيد</p>
+          <p class="text-[#755a32] font-medium">50 JD</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-24 flex justify-center items-center gap-8 border-t border-[#B8976A]/20 pt-10">
+      <button class="material-symbols-outlined text-stone-400 hover:text-[#9e0027] transition-colors">west</button>
+      <div class="flex gap-4 items-center">
+        <span class="w-2 h-2 bg-[#9e0027] rounded-full"></span>
+        <span class="w-1.5 h-1.5 bg-stone-200 rounded-full hover:bg-stone-400 cursor-pointer transition-colors"></span>
+        <span class="w-1.5 h-1.5 bg-stone-200 rounded-full hover:bg-stone-400 cursor-pointer transition-colors"></span>
+      </div>
+      <button class="material-symbols-outlined text-stone-400 hover:text-[#9e0027] transition-colors">east</button>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="mt-32 bg-[#f5f3ee] border-t border-[#B8976A]/20">
+  <div class="flex flex-col items-center gap-5 py-14 px-4 max-w-screen-2xl mx-auto">
+    <a href="index.html" class="text-[#C41E3A] font-headline text-2xl italic no-underline">Ward ورد</a>
+    <div class="flex flex-wrap justify-center gap-8">
+      <a href="#" class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#755a32] transition-colors">Privacy Policy</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#755a32] transition-colors">Terms of Service</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#755a32] transition-colors">Shipping &amp; Returns</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#755a32] transition-colors">Contact</a>
+    </div>
+    <p class="text-[10px] uppercase tracking-widest text-stone-400 mt-2">© 2024 Ward ورد Botanical Atelier. Amman, Jordan.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
